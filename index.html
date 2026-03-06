@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maria Paula Ospina | Portfolio</title>
+    <meta name="description"
+        content="Portfolio of Maria Paula Ospina, 12th-grade student, showcasing Python exercises and coding projects.">
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for a futuristic feel -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Orbitron:wght@500;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="dark-theme">
+    <!-- Sunset Decorations -->
+    <div class="sunset-elements">
+        <div class="sun"></div>
+        <div class="palm-tree palm-left"></div>
+        <div class="palm-tree palm-right"></div>
+        <div class="bird" style="top: 10%; animation-delay: 0s;"></div>
+        <div class="bird" style="top: 25%; animation-delay: 5s;"></div>
+        <div class="bird" style="top: 15%; animation-delay: 12s;"></div>
+    </div>
+
+    <!-- Particle Background -->
+    <div id="particle-container"></div>
+
+    <header class="glass">
+        <div class="container header-content">
+            <h1 class="logo">MPO<span class="accent-cyan">.py</span></h1>
+            <nav>
+                <ul>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#projects">Exercises</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Profile Section -->
+        <section id="about" class="section glass fade-in">
+            <div class="profile-grid">
+                <div class="profile-photo-container">
+                    <img id="profile-img" src="profile.png" alt="Maria Paula Ospina">
+                    <input type="file" id="photo-upload" accept="image/*" hidden>
+                    <button id="edit-photo-btn" class="btn-secondary">Change Photo</button>
+                </div>
+                <div class="profile-info">
+                    <h2 id="profile-name" contenteditable="true">Maria Paula Ospina</h2>
+                    <p class="grade-badge glass"><span id="profile-grade" contenteditable="true">12th Grade
+                            Student</span></p>
+                    <p class="bio">Passionate about coding, Python development, and futuristic web design. Exploring the
+                        intersection of logic and creativity.</p>
+                    <button id="save-profile" class="btn-primary">Save Profile</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Exercises Section -->
+        <section id="projects" class="section">
+            <h2 class="section-title">Python <span class="accent-cyan">Exercises</span></h2>
+            <div class="projects-grid">
+                <!-- Fibonacci Exercise Card -->
+                <article class="project-card glass">
+                    <div class="card-header">
+                        <img src="https://images.unsplash.com/photo-1502481851512-e9e2529bbbf9?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80"
+                            alt="Fibonacci Sunset" class="card-img">
+                        <h3>Fibonacci Generator</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="simulator glass">
+                            <label for="fibo-input">Enter terms (n):</label>
+                            <div class="input-group">
+                                <input type="number" id="fibo-input" placeholder="e.g., 5" min="1" max="100">
+                                <button id="run-fibo" class="btn-primary">Generate</button>
+                            </div>
+                            <div id="fibo-output" class="result-area">
+                                <span class="placeholder">Result will appear here...</span>
+                            </div>
+                        </div>
+
+                        <div class="code-section">
+                            <button class="toggle-code" onclick="toggleCode(this)">Show Python Source</button>
+                            <pre class="code-block glass hidden"><code>
+def fibonacci(n):
+    sequence = []
+    a, b = 0, 1
+    for _ in range(n):
+        sequence.append(a)
+        a, b = b, a + b
+    return sequence
+
+# Example usage:
+n = int(input("Enter terms: "))
+print(fibonacci(n))
+                            </code></pre>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Fibonacci Checker Exercise Card -->
+                <article class="project-card glass">
+                    <div class="card-header">
+                        <img src="https://images.unsplash.com/photo-1518998053574-53ee75354511?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80"
+                            alt="Fibonacci Check Sunset" class="card-img">
+                        <h3>Fibonacci Checker</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="simulator glass">
+                            <label for="fibo-check-input">Check if number is Fibonacci:</label>
+                            <div class="input-group">
+                                <input type="number" id="fibo-check-input" placeholder="e.g., 21" min="0">
+                                <button id="run-fibo-check" class="btn-primary">Check</button>
+                            </div>
+                            <div id="fibo-check-output" class="result-area">
+                                <span class="placeholder">Result will appear here...</span>
+                            </div>
+                        </div>
+
+                        <div class="code-section">
+                            <button class="toggle-code" onclick="toggleCode(this)">Show Python Source</button>
+                            <pre class="code-block glass hidden"><code>
+import math
+
+def is_perfect_square(x):
+    s = int(math.sqrt(x))
+    return s*s == x
+
+def is_fibonacci(n):
+    # A number is Fibonacci if 5n² ± 4 is a perfect square
+    return is_perfect_square(5*n*n + 4) or \
+           is_perfect_square(5*n*n - 4)
+
+# Example usage:
+n = int(input("Check number: "))
+print(f"{n} is Fibonacci: {is_fibonacci(n)}")
+                            </code></pre>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="glass">
+        <p>&copy; 2024 Maria Paula Ospina | Built with <span class="accent-cyan">&hearts;</span> and Python logic</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
